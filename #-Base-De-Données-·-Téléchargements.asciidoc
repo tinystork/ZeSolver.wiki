@@ -1,6 +1,4 @@
-<div align="center">
 
-<pre><code>
   _______ __ _   __      _                                               _   
  |__   __/_/| | /_/     | |                                             | |  
     | |  ___| | ___  ___| |__   __ _ _ __ __ _  ___ _ __ ___   ___ _ __ | |_ 
@@ -9,18 +7,7 @@
     |_| \___|_|\___|\___|_| |_|\__,_|_|  \__, |\___|_| |_| |_|\___|_| |_|\__|
                                           __/ |                              
                                          |___/                               
-<code><pre>
-<div align="center">
 
-
-███████╗ █████╗ ███████╗███████╗    ██████╗ ███████╗    ██████╗ ███████╗
-██╔════╝██╔══██╗██╔════╝██╔════╝    ██╔══██╗██╔════╝    ██╔══██╗██╔════╝
-███████╗███████║███████╗█████╗      ██║  ██║███████╗    ██║  ██║█████╗  
-╚════██║██╔══██║╚════██║██╔══╝      ██║  ██║╚════██║    ██║  ██║██╔══╝  
-███████║██║  ██║███████║███████╗    ██████╔╝███████║    ██████╔╝███████╗
-╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝    ╚═════╝ ╚══════╝    ╚═════╝ ╚══════╝
-</div>
-#**** Base De Données · Téléchargements
 
 Cette page permet de configurer le dossier database/, de parcourir des sources de données (HNSKY/ASTAP et Gaia DR3), et d’alimenter une file de téléchargements pour constituer votre base locale.
 L’index “Python” reste séparé et se construit ensuite depuis l’onglet Réglages.
