@@ -10,17 +10,7 @@
                                           __/ |                              
                                          |___/                               
 <code><pre>
-<div align="center">
 
-
-███████╗ █████╗ ███████╗███████╗    ██████╗ ███████╗    ██████╗ ███████╗
-██╔════╝██╔══██╗██╔════╝██╔════╝    ██╔══██╗██╔════╝    ██╔══██╗██╔════╝
-███████╗███████║███████╗█████╗      ██║  ██║███████╗    ██║  ██║█████╗  
-╚════██║██╔══██║╚════██║██╔══╝      ██║  ██║╚════██║    ██║  ██║██╔══╝  
-███████║██║  ██║███████║███████╗    ██████╔╝███████║    ██████╔╝███████╗
-╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝    ╚═════╝ ╚══════╝    ╚═════╝ ╚══════╝
-
-</div>
 Base De Données · Téléchargements
 
 Cette page permet de configurer le dossier database/, de parcourir des sources de données (HNSKY/ASTAP et Gaia DR3), et d’alimenter une file de téléchargements pour constituer votre base locale.
