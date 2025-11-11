@@ -10,177 +10,179 @@
                                           __/ |                              
                                          |___/                               
 <code><pre>
-</div>                                  
-<html>
-<body>
+<div align="center">
 
-# Base De Données · Téléchargements
 
-Cette page permet de configurer le dossier **`database/`**, de parcourir des sources de données (HNSKY/ASTAP et **Gaia DR3**), et d’alimenter une file de téléchargements pour constituer votre base locale.
-L’index “Python” reste séparé et se construit ensuite depuis l’onglet **Réglages**.
+███████╗ █████╗ ███████╗███████╗    ██████╗ ███████╗    ██████╗ ███████╗
+██╔════╝██╔══██╗██╔════╝██╔════╝    ██╔══██╗██╔════╝    ██╔══██╗██╔════╝
+███████╗███████║███████╗█████╗      ██║  ██║███████╗    ██║  ██║█████╗  
+╚════██║██╔══██║╚════██║██╔══╝      ██║  ██║╚════██║    ██║  ██║██╔══╝  
+███████║██║  ██║███████║███████╗    ██████╔╝███████║    ██████╔╝███████╗
+╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝    ╚═════╝ ╚══════╝    ╚═════╝ ╚══════╝
 
----
+</div>
+Base De Données · Téléchargements
 
-## 🎯 Objectif
+Cette page permet de configurer le dossier database/, de parcourir des sources de données (HNSKY/ASTAP et Gaia DR3), et d’alimenter une file de téléchargements pour constituer votre base locale.
+L’index “Python” reste séparé et se construit ensuite depuis l’onglet Réglages.
 
-Disposer localement des **tuiles/catalogues (entrée)**, puis construire un **index Python (sortie)** pour le blind solver.
+🎯 Objectif
 
-**Contraintes :**
+Disposer localement des tuiles/catalogues (entrée), puis construire un index Python (sortie) pour le blind solver.
 
-* Aucune exécution de binaire ASTAP ou Astrometry.net — tout est **pur Python**.
-* Le dossier `database/` doit rester **distinct** du dossier `index/`.
+Contraintes :
 
----
+Aucune exécution de binaire ASTAP ou Astrometry.net — tout est pur Python.
 
-## ⚙️ Pré-requis
+Le dossier database/ doit rester distinct du dossier index/.
 
-1. Choisir un **Dossier database** en haut de l’onglet (chemin enregistré dans `~/.zesolver_settings.json`).
-2. Le **dossier d’index** sera choisi plus tard depuis l’onglet *Réglages* et doit être différent de `database/`.
+⚙️ Pré-requis
 
----
+Choisir un Dossier database en haut de l’onglet (chemin enregistré dans ~/.zesolver_settings.json).
 
-## 🌌 Sources de données (HNSKY / ASTAP / Gaia DR3)
+Le dossier d’index sera choisi plus tard depuis l’onglet Réglages et doit être différent de database/.
 
-La liste affiche des **entrées sources** de deux types :
+🌌 Sources de données (HNSKY / ASTAP / Gaia DR3)
 
-### • Directory / Page
+La liste affiche des entrées sources de deux types :
+
+• Directory / Page
 
 Une page de liste (ex. SourceForge ou ESA Bulk).
 Exemples :
 
-* ASTAP (HNSKY) → [https://sourceforge.net/projects/hnsky/files/star_databases/ASTAP/](https://sourceforge.net/projects/hnsky/files/star_databases/ASTAP/)
-* Gaia DR3 (ESA bulk) → [http://cdn.gea.esac.esa.int/Gaia/gdr3/](http://cdn.gea.esac.esa.int/Gaia/gdr3/)
-  Sous-répertoires : `gaia_source/`, `xp_continuous_mean_spectrum/`, `xp_sampled_mean_spectrum/`, etc.
+ASTAP (HNSKY) → https://sourceforge.net/projects/hnsky/files/star_databases/ASTAP/
 
-### • File
+Gaia DR3 (ESA bulk) → http://cdn.gea.esac.esa.int/Gaia/gdr3/
+
+Sous-répertoires : gaia_source/, xp_continuous_mean_spectrum/, xp_sampled_mean_spectrum/, etc.
+
+• File
 
 Un fichier direct téléchargeable (rare dans la liste initiale ; utilisé pour ajouter des URLs précises).
 
-**Astuce instruments à petit champ (ex. C14)**
-→ privilégiez **Gaia DR3 `gaia_source/`** (plus profond) pour le blind solve.
-Les spectres (`xp_*`) ne sont pas nécessaires au WCS.
+Astuce instruments à petit champ (ex. C14)
+→ privilégiez Gaia DR3 gaia_source/ (plus profond) pour le blind solve.
+Les spectres (xp_*) ne sont pas nécessaires au WCS.
 
----
+🧰 Actions sous la liste
 
-## 🧰 Actions sous la liste
+Ajouter la sélection à la file
 
-* **Ajouter la sélection à la file**
+Si file : ajoute l’URL directement dans la file.
 
-  * Si *file* : ajoute l’URL directement dans la file.
-  * Si *directory/page* : copie l’URL dans le presse-papier et journalise un rappel.
+Si directory/page : copie l’URL dans le presse-papier et journalise un rappel.
 
-* **Ouvrir la page** : ouvre le navigateur à l’URL sélectionnée.
+Ouvrir la page : ouvre le navigateur à l’URL sélectionnée.
 
-* **Copier l’URL** : met le lien dans le presse-papier (utile pour `wget` / `aria2`).
+Copier l’URL : met le lien dans le presse-papier (utile pour wget / aria2).
 
-### Pourquoi les “directory/page” ne remplissent pas la file automatiquement ?
+Pourquoi les “directory/page” ne remplissent pas la file automatiquement ?
 
-Les dépôts (SourceForge/ESA) contiennent des listings **massifs** et variables.
-Par sécurité, l’application ne *crawl* pas : elle aide à ouvrir et copier le lien.
-Pour télécharger, collez ensuite des URLs concrètes dans la zone **URLs**.
+Les dépôts (SourceForge/ESA) contiennent des listings massifs et variables.
+Par sécurité, l’application ne crawl pas : elle aide à ouvrir et copier le lien.
+Pour télécharger, collez ensuite des URLs concrètes dans la zone URLs.
 
----
-
-## ⬇️ Téléchargements
-
-### Zone URLs
+⬇️ Téléchargements
+Zone URLs
 
 Collez une ou plusieurs URLs (une par ligne).
 Exemple : un shard / tuile ou un sous-ensemble DR3.
-Cliquez **“Ajouter à la file”** pour créer les entrées.
+Cliquez “Ajouter à la file” pour créer les entrées.
 
-### Tableau de la file
+Tableau de la file
 
-* **Colonnes** : File · Size · Progress · Status
-* **États** : `queued → running → done/verified` ou `failed`
+Colonnes : File · Size · Progress · Status
 
-**Boutons :**
+États : queued → running → done/verified ou failed
 
-* **Tout démarrer** : lance les téléchargements séquentiels
-* **Tout mettre en pause** : stoppe proprement (`.part` conservé)
-* **Vérifier les empreintes** : compare les SHA256 disponibles
+Boutons :
 
----
+Tout démarrer : lance les téléchargements séquentiels
 
-## ⚖️ Empreintes SHA
+Tout mettre en pause : stoppe proprement (.part conservé)
 
-* Si une empreinte attendue est connue, l’état passe à **verified**.
-* Sinon : **done** ou **failed** selon le résultat.
-* Les entrées *directory/page* n’ont pas d’empreinte par défaut.
+Vérifier les empreintes : compare les SHA256 disponibles
 
----
+⚖️ Empreintes SHA
 
-## ⚠️ Limites actuelles
+Si une empreinte attendue est connue, l’état passe à verified.
 
-* Pas d’exploration automatique des répertoires distants (sécurité).
-* Pause → “.part” conservé ; reprise dépend du serveur.
+Sinon : done ou failed selon le résultat.
 
----
+Les entrées directory/page n’ont pas d’empreinte par défaut.
 
-## 🔄 Flux recommandé (ex. C14 · petit champ)
+⚠️ Limites actuelles
 
-### 1️⃣ Base (data)
+Pas d’exploration automatique des répertoires distants (sécurité).
 
-* Ouvrez **Gaia DR3 `gaia_source/`** (ESA bulk).
-* Repérez les fichiers HEALPix couvrant votre zone d’intérêt.
-* Copiez quelques URLs et collez-les dans **URLs**.
-* Cliquez **Ajouter à la file** puis **Tout démarrer**.
+Pause → “.part” conservé ; reprise dépend du serveur.
 
-### 2️⃣ Index (sortie)
+🔄 Flux recommandé (ex. C14 · petit champ)
+1️⃣ Base (data)
 
-* Onglet **Réglages** :
+Ouvrez Gaia DR3 gaia_source/ (ESA bulk).
 
-  * Choisissez un **dossier d’index** distinct de `database/`.
-  * Réglez *Magnitude max* / *Quads max* selon le FOV.
-  * Cliquez **Construire l’index**.
+Repérez les fichiers HEALPix couvrant votre zone d’intérêt.
 
-### 3️⃣ Vérification
+Copiez quelques URLs et collez-les dans URLs.
 
-* L’index crée :
-  `index/manifest.json`
-  `index/hash_tables/quads_{L,M,S}.npz`
-* Les chemins sont normalisés en POSIX.
+Cliquez Ajouter à la file puis Tout démarrer.
 
-### 4️⃣ Blind solve
+2️⃣ Index (sortie)
+
+Onglet Réglages :
+
+Choisissez un dossier d’index distinct de database/.
+
+Réglez Magnitude max / Quads max selon le FOV.
+
+Cliquez Construire l’index.
+
+3️⃣ Vérification
+
+L’index crée :
+index/manifest.json
+index/hash_tables/quads_{L,M,S}.npz
+
+Les chemins sont normalisés en POSIX.
+
+4️⃣ Blind solve
 
 Lancez le blind solve avec le dossier d’index.
 → 100 % Python ; aucun binaire externe requis.
 
----
+🧭 Conseils / Dépannage
 
-## 🧭 Conseils / Dépannage
+“Ajouter la sélection à la file” ne remplit rien :
+normal, la sélection est un directory/page. Copiez l’URL manuellement.
 
-* **“Ajouter la sélection à la file” ne remplit rien** :
-  normal, la sélection est un *directory/page*. Copiez l’URL manuellement.
+“Dossier database requis” :
+choisissez un dossier différent de l’index.
 
-* **“Dossier database requis”** :
-  choisissez un dossier différent de l’index.
+Téléchargements lents / volumineux :
+testez avec quelques fichiers HEALPix avant d’étendre.
 
-* **Téléchargements lents / volumineux** :
-  testez avec quelques fichiers HEALPix avant d’étendre.
+Téléchargement externe (bulk) :
 
-* **Téléchargement externe** (bulk) :
-
-  ```bash
-  wget --recursive --no-parent http://cdn.gea.esac.esa.int/Gaia/gdr3/gaia_source/
-  ```
-
-* **Empreintes SHA** :
-  la vérification fonctionne si une somme connue est fournie.
-
----
-
-## 🧩 Conformité projet
-
-* Aucun appel à des binaires tiers ; pipeline d’index 100 % Python.
-* Séparation stricte : `database/` (entrée) · `index/` (sortie).
-* Chemins manifest en POSIX, normalisés à la lecture.
-
----
-
-## 🚧 À venir
-
-* Bouton **“Copier la commande wget/aria2”** automatique.
-* Mini *crawler* distant pour cocher et ajouter des entrées précises à la file.
+wget --recursive --no-parent http://cdn.gea.esac.esa.int/Gaia/gdr3/gaia_source/
 
 
+Empreintes SHA :
+la vérification fonctionne si une somme connue est fournie.
+
+🧩 Conformité projet
+
+Aucun appel à des binaires tiers ; pipeline d’index 100 % Python.
+
+Séparation stricte : database/ (entrée) · index/ (sortie).
+
+Chemins manifest en POSIX, normalisés à la lecture.
+
+🚧 À venir
+
+Bouton “Copier la commande wget/aria2” automatique.
+
+Mini crawler distant pour cocher et ajouter des entrées précises à la file.
+
+Souhaites-tu que je te fasse la version anglaise pour le wiki international ensuite ?
