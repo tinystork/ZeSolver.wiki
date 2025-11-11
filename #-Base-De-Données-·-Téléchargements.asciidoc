@@ -9,10 +9,12 @@
                                          |___/                               
 
 
+*Base De Données · Téléchargements*
+
 Cette page permet de configurer le dossier database/, de parcourir des sources de données (HNSKY/ASTAP et Gaia DR3), et d’alimenter une file de téléchargements pour constituer votre base locale.
 L’index “Python” reste séparé et se construit ensuite depuis l’onglet Réglages.
 
-# 🎯 Objectif
+🎯 Objectif
 
 Disposer localement des tuiles/catalogues (entrée), puis construire un index Python (sortie) pour le blind solver.
 
@@ -170,5 +172,3 @@ Chemins manifest en POSIX, normalisés à la lecture.
 Bouton “Copier la commande wget/aria2” automatique.
 
 Mini crawler distant pour cocher et ajouter des entrées précises à la file.
-
-Souhaites-tu que je te fasse la version anglaise pour le wiki international ensuite ?
