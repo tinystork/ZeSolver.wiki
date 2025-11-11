@@ -1,14 +1,15 @@
-<pre>
-<code>
+<div align="center">
+
+<pre><code>
   ______     _____       _                
  |___  /    / ____|     | |               
     / / ___| (___   ___ | |_   _____ _ __ 
    / / / _ \\___ \ / _ \| \ \ / / _ \ '__|
   / /_|  __/____) | (_) | |\ V /  __/ |   
  /_____\___|_____/ \___/|_| \_/ \___|_|   
-</code>
-</pre>
-                                          
+</code></pre>
+
+</div>                                  
 <html>
 <body>
 <h1>🧩 ZeSolver — The Astrometric Engine of the ZeSoftware Suite</h1>
