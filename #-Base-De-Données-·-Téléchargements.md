@@ -1,10 +1,6 @@
-Voici ta page prête pour le **wiki**, avec un en-tête ASCII (centré, compatible Markdown) et la mise en forme conforme à ce que GitHub rendra correctement :
-
----
-
-```markdown
 <div align="center">
-</pre></code>
+
+<pre><code>
   _______ __ _   __      _                                               _   
  |__   __/_/| | /_/     | |                                             | |  
     | |  ___| | ___  ___| |__   __ _ _ __ __ _  ___ _ __ ___   ___ _ __ | |_ 
@@ -13,7 +9,7 @@ Voici ta page prête pour le **wiki**, avec un en-tête ASCII (centré, compatib
     |_| \___|_|\___|\___|_| |_|\__,_|_|  \__, |\___|_| |_| |_|\___|_| |_|\__|
                                           __/ |                              
                                          |___/                               
-</code></pre>
+<code><pre>
 
 # Base De Données · Téléchargements
 
