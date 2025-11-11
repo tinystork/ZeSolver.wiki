@@ -7,8 +7,6 @@
                                           
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Avec grand plaisir 😄 Voici une version prête à publier dans ton <strong>Wiki GitHub</strong> (<code inline="">Home.md</code> ou <code inline="">About-ZeSolver.md</code>) :</p>
-<hr>
 <h1>🧩 ZeSolver — The Astrometric Engine of the ZeSoftware Suite</h1>
 <p><strong>ZeSolver</strong> is the astrometric core of the ZeSoftware ecosystem — the same toolkit powering <strong>ZeMosaic</strong>, <strong>ZeSeestarStacker</strong>, and other modules designed to process astronomical images efficiently on both CPU and GPU.</p>
 <hr>
