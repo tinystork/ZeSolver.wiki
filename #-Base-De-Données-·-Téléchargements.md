@@ -10,13 +10,13 @@
                                           __/ |                              
                                          |___/                               
 <code><pre>
-
-Base De Données · Téléchargements
+* 
+# Base De Données · Téléchargements
 
 Cette page permet de configurer le dossier database/, de parcourir des sources de données (HNSKY/ASTAP et Gaia DR3), et d’alimenter une file de téléchargements pour constituer votre base locale.
 L’index “Python” reste séparé et se construit ensuite depuis l’onglet Réglages.
 
-🎯 Objectif
+# 🎯 Objectif
 
 Disposer localement des tuiles/catalogues (entrée), puis construire un index Python (sortie) pour le blind solver.
 
