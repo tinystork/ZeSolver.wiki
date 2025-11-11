@@ -1,0 +1,185 @@
+
+
+```
+  _____                      _                 _ 
+ |  __ \                    | |               | |
+ | |  | | _____      ___ __ | | ___   __ _  __| |
+ | |  | |/ _ \ \ /\ / / '_ \| |/ _ \ / _` |/ _` |
+ | |__| | (_) \ V  V /| | | | | (_) | (_| | (_| |
+ |_____/ \___/ \_/\_/ |_| |_|_|\___/ \__,_|\__,_|
+                                                 
+```
+
+
+
+# Database · Downloads
+
+This page allows you to configure the **`database/`** folder, browse available data sources (HNSKY/ASTAP and **Gaia DR3**), and feed a **download queue** to build your local star database.
+The Python-based index remains separate and is built later from the **Settings** tab.
+
+---
+
+## 🎯 Purpose
+
+To locally store **catalogue tiles / shards (input)**, and then build a **Python index (output)** for the blind solver.
+
+**Constraints:**
+
+* No execution of external binaries (ASTAP / Astrometry.net).
+* 100 % pure Python pipeline.
+* The `database/` folder must remain **distinct** from the `index/` folder.
+
+---
+
+## ⚙️ Prerequisites
+
+1. Select a **Database folder** at the top of the tab (path is saved in `~/.zesolver_settings.json`).
+2. The **Index folder** will be chosen later from the *Settings* tab and must be different from `database/`.
+
+---
+
+## 🌌 Data Sources (HNSKY / ASTAP / Gaia DR3)
+
+The list shows two types of source entries:
+
+### • Directory / Page
+
+A list or repository page (e.g. SourceForge or ESA Bulk).
+Examples:
+
+* ASTAP (HNSKY): [https://sourceforge.net/projects/hnsky/files/star_databases/ASTAP/](https://sourceforge.net/projects/hnsky/files/star_databases/ASTAP/)
+* Gaia DR3 (ESA Bulk): [http://cdn.gea.esac.esa.int/Gaia/gdr3/](http://cdn.gea.esac.esa.int/Gaia/gdr3/)
+  Sub-folders: `gaia_source/`, `xp_continuous_mean_spectrum/`, `xp_sampled_mean_spectrum/`, etc.
+
+### • File
+
+A direct downloadable file (rare in the initial list; used when adding custom URLs).
+
+**Tip for small-field instruments (e.g. C14)**
+→ Prefer **Gaia DR3 `gaia_source/`** (deeper data) for blind solving.
+The spectral tables (`xp_*`) are **not** required for WCS solving.
+
+---
+
+## 🧰 Actions under the list
+
+* **Add selection to queue**
+
+  * If *file*: directly adds the URL to the download queue.
+  * If *directory/page*: copies the URL to clipboard and logs a reminder.
+
+* **Open page** → Opens the selected URL in your browser.
+
+* **Copy URL** → Copies the link to clipboard (useful for `wget` / `aria2`).
+
+### Why “directory/page” entries don’t fill the queue automatically
+
+Repositories such as SourceForge and ESA Bulk are **massive and dynamic**.
+For clarity and safety, the app does not crawl them.
+Instead, it helps you open and copy links manually.
+To queue actual downloads, paste concrete URLs in the **URLs area** below.
+
+---
+
+## ⬇️ Downloads
+
+### URLs Area
+
+Paste one or more file URLs (one per line).
+Example: a single HEALPix shard or DR3 subset.
+Click **“Add to queue”** to populate the table.
+
+### Queue Table
+
+* **Columns**: File · Size · Progress · Status
+* **States**: `queued → running → done/verified` or `failed`
+
+**Buttons:**
+
+* **Start all** → Begin sequential downloads
+* **Pause all** → Gracefully stop (partial `.part` file kept)
+* **Verify checksums** → Compare SHA256 hashes if provided
+
+---
+
+## ⚖️ Checksum Verification
+
+* When an expected hash is available, the file status becomes **verified**.
+* Otherwise, status remains **done** or **failed**.
+* *Directory/page* entries have no built-in checksum metadata.
+
+---
+
+## ⚠️ Current Limitations
+
+* No automatic crawling of remote directories (for security reasons).
+* Pause leaves a `.part` file; resume depends on server support.
+
+---
+
+## 🔄 Recommended Workflow (e.g. C14 · Small Field)
+
+### 1️⃣ Database (input)
+
+* Open **Gaia DR3 `gaia_source/`** from ESA Bulk.
+* Identify a few HEALPix files covering your region of interest.
+* Copy those URLs into the **URLs** area.
+* Click **Add to queue**, then **Start all**.
+
+### 2️⃣ Index (output)
+
+* In the **Settings** tab:
+
+  * Choose an **Index folder** different from `database/`.
+  * Adjust *Max Magnitude* and *Max Quads* according to your FOV.
+  * Click **Build index**.
+
+### 3️⃣ Verification
+
+* The index generates:
+  `index/manifest.json`
+  `index/hash_tables/quads_{L,M,S}.npz`
+* Paths in the manifest use **POSIX format**.
+
+### 4️⃣ Blind Solve
+
+Run the blind solver using the built index.
+→ Fully Python-based; no external binaries required.
+
+---
+
+## 🧭 Tips / Troubleshooting
+
+* **“Add selection to queue” does nothing**
+  → Expected: you selected a *directory/page*. Copy file URLs manually.
+
+* **“Database folder required”**
+  → Choose a folder; it must differ from the index folder.
+
+* **Slow / heavy downloads**
+  → Start with a few HEALPix files before scaling up.
+
+* **External bulk download** (advanced):
+
+  ```bash
+  wget --recursive --no-parent http://cdn.gea.esac.esa.int/Gaia/gdr3/gaia_source/
+  ```
+
+* **Checksum verification**
+  Works only when a known SHA256 value is provided.
+
+---
+
+## 🧩 Project Compliance
+
+* No third-party binaries; the index builder is **100 % Python**.
+* Strict separation: `database/` (input) · `index/` (output).
+* Manifest paths follow POSIX format (normalized at read time).
+
+---
+
+## 🚧 Roadmap
+
+* Add a **“Copy wget/aria2 command”** button for easier bulk fetching.
+* Add a mini **remote crawler** to browse and tick specific files before queuing.
+
