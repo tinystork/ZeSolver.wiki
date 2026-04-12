@@ -58,5 +58,3 @@ Ne mélangez pas les deux. Cette séparation évite les erreurs de reconstructio
 4. Définir un **Index root** séparé.
 5. Ouvrir **Settings** puis cliquer sur **Build index**.
 6. Attendre la création du manifeste, des tuiles et des tables de hashes.  
-
-Je peux aussi te la décliner en version plus courte pour le README GitHub, ou en version plus “pas à pas” pour des utilisateurs débutants.
